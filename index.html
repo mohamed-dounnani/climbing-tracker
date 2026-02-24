@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climbing Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧗 Climbing Tracker</h1>
+            <p>Traccia le tue vie di lead e boulder</p>
+        </header>
+
+        <main>
+            <!-- Form per aggiungere una nuova via -->
+            <section class="add-climb">
+                <h2>Aggiungi Via</h2>
+                <form id="climbForm">
+                    <div class="form-group">
+                        <label for="climbType">Tipo:</label>
+                        <select id="climbType" required>
+                            <option value="">Seleziona...</option>
+                            <option value="lead">Lead</option>
+                            <option value="boulder">Boulder</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="leadGradeGroup" style="display: none;">
+                        <label for="leadGrade">Grado Lead:</label>
+                        <select id="leadGrade">
+                            <option value="5a">5a</option>
+                            <option value="5a+">5a+</option>
+                            <option value="5b">5b</option>
+                            <option value="5b+">5b+</option>
+                            <option value="5c">5c</option>
+                            <option value="5c+">5c+</option>
+                            <option value="6a">6a</option>
+                            <option value="6a+">6a+</option>
+                            <option value="6b">6b</option>
+                            <option value="6b+">6b+</option>
+                            <option value="6c">6c</option>
+                            <option value="6c+">6c+</option>
+                            <option value="7a">7a</option>
+                            <option value="7a+">7a+</option>
+                            <option value="7b">7b</option>
+                            <option value="7b+">7b+</option>
+                            <option value="7c">7c</option>
+                            <option value="7c+">7c+</option>
+                            <option value="8a">8a</option>
+                            <option value="8a+">8a+</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="boulderColorGroup" style="display: none;">
+                        <label for="boulderColor">Colore Boulder:</label>
+                        <select id="boulderColor">
+                            <option value="bianco">Bianco</option>
+                            <option value="blu">Blu</option>
+                            <option value="verde">Verde</option>
+                            <option value="giallo">Giallo</option>
+                            <option value="rosso">Rosso</option>
+                            <option value="nero">Nero</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="completed">Completata:</label>
+                        <input type="checkbox" id="completed">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attempts">Tentativi:</label>
+                        <input type="number" id="attempts" min="1" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Note:</label>
+                        <textarea id="notes" rows="3" placeholder="Aggiungi note sulla via..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Data:</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Aggiungi</button>
+                </form>
+            </section>
+
+            <!-- Statistiche -->
+            <section class="stats">
+                <h2>Statistiche</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalClimbs">0</div>
+                        <div class="stat-label">Vie Totali</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalLead">0</div>
+                        <div class="stat-label">Lead</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalBoulder">0</div>
+                        <div class="stat-label">Boulder</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="completionRate">0%</div>
+                        <div class="stat-label">Completate</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filtri -->
+            <section class="filters">
+                <h2>Filtra</h2>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">Tutte</button>
+                    <button class="filter-btn" data-filter="lead">Lead</button>
+                    <button class="filter-btn" data-filter="boulder">Boulder</button>
+                    <button class="filter-btn" data-filter="completed">Completate</button>
+                </div>
+            </section>
+
+            <!-- Lista delle vie -->
+            <section class="climbs-list">
+                <h2>Le Tue Vie</h2>
+                <div id="climbsList"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
